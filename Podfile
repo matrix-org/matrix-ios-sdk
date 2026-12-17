@@ -15,7 +15,7 @@ abstract_target 'MatrixSDK' do
     
     pod 'Realm', '10.27.0'
     pod 'libbase58', '~> 0.1.4'
-    pod 'MatrixSDKCrypto', '0.17.0', :inhibit_warnings => true
+    pod 'MatrixSDKCrypto', :podspec => 'MatrixSDKCrypto.podspec', :inhibit_warnings => true
     
     target 'MatrixSDK-iOS' do
         platform :ios, '13.0'

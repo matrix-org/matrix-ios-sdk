@@ -72,7 +72,7 @@ class MXCryptoMachine {
         restClient: MXRestClient,
         getRoomAction: @escaping GetRoomAction
     ) throws {
-        MXCryptoSDKLogger.shared.log(logLine: "Starting logs")
+        MXCryptoSDKLogger.shared.logDebug(logLine: "Starting logs")
         
         self.machine = try Self.createMachine(userId: userId, deviceId: deviceId, log: log)
         self.requests = MXCryptoRequests(restClient: restClient)
