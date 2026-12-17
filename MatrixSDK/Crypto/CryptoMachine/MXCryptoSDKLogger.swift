@@ -25,7 +25,32 @@ class MXCryptoSDKLogger: Logger {
         setLogger(logger: self)
     }
     
-    func log(logLine: String) {
+    func logTrace(logLine: String) {
+        guard !isIgnored(logLine) else { return }
+        MXLog.verbose("[MXCryptoSDK] \(logLine)")
+    }
+    
+    func logDebug(logLine: String) {
+        guard !isIgnored(logLine) else { return }
+        MXLog.debug("[MXCryptoSDK] \(logLine)")
+    }
+    
+    func logInfo(logLine: String) {
+        guard !isIgnored(logLine) else { return }
+        MXLog.info("[MXCryptoSDK] \(logLine)")
+    }
+    
+    func logWarn(logLine: String) {
+        guard !isIgnored(logLine) else { return }
+        MXLog.warning("[MXCryptoSDK] \(logLine)")
+    }
+    
+    func logError(logLine: String) {
+        guard !isIgnored(logLine) else { return }
+        MXLog.error("[MXCryptoSDK] Error", context: logLine)
+    }
+    
+    private func isIgnored(_ logLine: String) -> Bool {
         // Excluding some auto-generated logs that are not useful
         // This will be changed in rust-sdk directly
         let ignored = [
@@ -37,12 +62,6 @@ class MXCryptoSDKLogger: Logger {
             "matrix_sdk_crypto_ffi::machine: identity_keys"
         ]
         
-        for ignore in ignored {
-            if logLine.contains(ignore) {
-                return
-            }
-        }
-        
-        MXLog.debug("[MXCryptoSDK] \(logLine)")
+        return ignored.contains { logLine.contains($0) }
     }
 }
